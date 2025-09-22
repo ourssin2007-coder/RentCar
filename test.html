@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أوتولوكس ليبيا - تأجير السيارات الفاخرة</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --gold: #d4af37;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #27ae60;
+            --libya-green: #239e46;
+            --libya-green-light: #2bc759;
+            --text-dark: #2c3e50;
+            --text-light: #ffffff;
+            --overlay: rgba(0, 0, 0, 0.7);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', 'Montserrat', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            background-color: #f8f9fa;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Tajawal', 'Playfair Display', serif;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+            color: var(--text-light);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            font-size: 2.2rem;
+            color: var(--gold);
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(to right, var(--gold), var(--libya-green-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        nav a:hover {
+            color: var(--gold);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(to left, var(--gold), var(--libya-green-light));
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1537005081207-04f90e3ba640?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1674&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--text-light);
+            text-align: center;
+            padding: 8rem 1rem;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h2 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--libya-green) 0%, var(--libya-green-light) 100%);
+            color: var(--text-light);
+            padding: 15px 35px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(35, 158, 70, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(35, 158, 70, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(-1px);
+        }
+
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--libya-green-light) 0%, var(--libya-green) 100%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: -1;
+        }
+
+        .btn:hover::after {
+            opacity: 1;
+        }
+
+        /* Section Styling */
+        section {
+            padding: 6rem 1rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.8rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            right: 50%;
+            transform: translateX(50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(to left, var(--gold), var(--libya-green));
+        }
+
+        .section-title p {
+            color: #666;
+            max-width: 700px;
+            margin: 1.5rem auto 0;
+            font-size: 1.1rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Cars Grid */
+        .cars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .car-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s;
+            position: relative;
+        }
+
+        .car-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .car-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--libya-green);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 2;
+        }
+
+        .car-image {
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .car-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .car-card:hover .car-image img {
+            transform: scale(1.1);
+        }
+
+        .car-image::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 100%;
+            height: 30%;
+            background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .car-card:hover .car-image::after {
+            opacity: 1;
+        }
+
+        .car-details {
+            padding: 2rem;
+            background: linear-gradient(to bottom, #ffffff, #f9f9f9);
+        }
+
+        .car-details h3 {
+            font-size: 1.6rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .car-specs {
+            display: flex;
+            justify-content: space-between;
+            margin: 1.2rem 0;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .car-specs span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .car-price {
+            font-size: 1.8rem;
+            color: var(--libya-green);
+            font-weight: 700;
+            margin: 1.5rem 0;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .car-price span {
+            font-size: 1rem;
+            color: #777;
+            font-weight: normal;
+        }
+
+        /* Reservation Form */
+        .reservation {
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1647&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--text-light);
+        }
+
+        .reservation .section-title h2,
+        .reservation .section-title p {
+            color: var(--text-light);
+        }
+
+        .form-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 3rem;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            max-width: 900px;
+            margin: 0 auto;
+            color: var(--text-dark);
+        }
+
+        .form-group {
+            margin-bottom: 1.8rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.8rem;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Tajawal', 'Montserrat', sans-serif;
+            transition: all 0.3s;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+            background: white;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        .file-upload {
+            border: 2px dashed #ddd;
+            padding: 2.5rem;
+            text-align: center;
+            border-radius: 8px;
+            margin-bottom: 1.8rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        .file-upload:hover {
+            border-color: var(--secondary);
+            background-color: rgba(52, 152, 219, 0.1);
+        }
+
+        .file-upload i {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-image {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: -15px;
+            right: -15px;
+            left: 15px;
+            bottom: 15px;
+            border: 3px solid var(--gold);
+            border-radius: 15px;
+            z-index: -1;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s;
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .about-features {
+            list-style: none;
+            margin-top: 2rem;
+        }
+
+        .about-features li {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .about-features li i {
+            color: var(--success);
+            font-size: 1.2rem;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background: linear-gradient(to bottom, #f9f9f9, #ffffff);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            position: relative;
+            transition: transform 0.3s;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 5rem;
+            color: rgba(52, 152, 219, 0.1);
+            font-family: 'Playfair Display', serif;
+            line-height: 1;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            position: relative;
+            z-index: 2;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+        }
+
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid var(--gold);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .author-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .author-info h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.3rem;
+            color: var(--primary);
+        }
+
+        .author-info p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+            color: var(--text-light);
+            padding: 4rem 1rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+
+        .footer-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.8rem;
+            color: var(--text-light);
+        }
+
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 50px;
+            height: 2px;
+            background: linear-gradient(to left, var(--gold), var(--libya-green-light));
+        }
+
+        .footer-contact p {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1.2rem;
+            margin-top: 1.5rem;
+        }
+
+        .footer-social a {
+            color: var(--text-light);
+            font-size: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .footer-social a:hover {
+            color: var(--gold);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            
+            .about-image::before {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1.2rem;
+            }
+
+            nav ul {
+                gap: 1.2rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h2 {
+                font-size: 2.5rem;
+            }
+
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .form-container {
+                padding: 2rem;
+            }
+            
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 1s ease-out forwards;
+        }
+
+        /* Text background effects */
+        .text-with-bg {
+            position: relative;
+            display: inline-block;
+        }
+
+        .text-with-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: -10px;
+            left: -10px;
+            bottom: 0;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--libya-green-light) 100%);
+            z-index: -1;
+            transform: skewX(15deg);
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-car"></i>
+                <h1>أوتولوكس ليبيا</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">الرئيسية</a></li>
+                    <li><a href="#cars">مركباتنا</a></li>
+                    <li><a href="#reservation">الحجز</a></li>
+                    <li><a href="#about">من نحن</a></li>
+                    <li><a href="#contact">اتصل بنا</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content fade-in">
+            <h2>تأجير السيارات الفاخرة في ليبيا</h2>
+            <p>اكتشف مجموعتنا الحصرية من المركبات الفاخرة لجميع مناسباتك الخاصة</p>
+            <a href="#reservation" class="btn">احجز الآن</a>
+        </div>
+    </section>
+
+    <!-- Cars Section -->
+    <section id="cars">
+        <div class="container">
+            <div class="section-title">
+                <h2>مجموعتنا الحصرية</h2>
+                <p>اكتشف مجموعتنا المختارة من المركبات الفاخرة المتاحة للتأجير في ليبيا</p>
+            </div>
+            <div class="cars-grid">
+                <!-- Car 1 -->
+                <div class="car-card fade-in">
+                    <div class="car-badge">الأكثر طلباً</div>
+                    <div class="car-image">
+                        <img src="https://images.unsplash.com/photo-1553440569-bcc63803a83d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="أودي Q7">
+                    </div>
+                    <div class="car-details">
+                        <h3>أودي Q7</h3>
+                        <div class="car-specs">
+                            <span><i class="fas fa-car"></i> دفع رباعي</span>
+                            <span><i class="fas fa-gas-pump"></i> ديزل</span>
+                            <span><i class="fas fa-user"></i> 7 مقاعد</span>
+                        </div>
+                        <div class="car-price">550 دينار <span>/يوم</span></div>
+                        <a href="#reservation" class="btn">احجز</a>
+                    </div>
+                </div>
+
+                <!-- Car 2 -->
+                <div class="car-card fade-in">
+                    <div class="car-image">
+                        <img src="https://images.unsplash.com/photo-1603712610494-70e61f9c032f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="بي إم دبليو الفئة الخامسة">
+                    </div>
+                    <div class="car-details">
+                        <h3>بي إم دبليو الفئة الخامسة</h3>
+                        <div class="car-specs">
+                            <span><i class="fas fa-car"></i> سيدان</span>
+                            <span><i class="fas fa-gas-pump"></i> ديزل</span>
+                            <span><i class="fas fa-user"></i> 5 مقاعد</span>
+                        </div>
+                        <div class="car-price">420 دينار <span>/يوم</span></div>
+                        <a href="#reservation" class="btn">احجز</a>
+                    </div>
+                </div>
+
+                <!-- Car 3 -->
+                <div class="car-card fade-in">
+                    <div class="car-badge">جديد</div>
+                    <div class="car-image">
+                        <img src="https://images.unsplash.com/photo-1632967499811-7ef2a3e6964c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="مرسيدس الفئة C">
+                    </div>
+                    <div class="car-details">
+                        <h3>مرسيدس الفئة C</h3>
+                        <div class="car-specs">
+                            <span><i class="fas fa-car"></i> سيدان</span>
+                            <span><i class="fas fa-gas-pump"></i> بنزين</span>
+                            <span><i class="fas fa-user"></i> 5 مقاعد</span>
+                        </div>
+                        <div class="car-price">350 دينار <span>/يوم</span></div>
+                        <a href="#reservation" class="btn">احجز</a>
+                    </div>
+                </div>
+
+                <!-- Car 4 -->
+                <div class="car-card fade-in">
+                    <div class="car-image">
+                        <img src="https://images.unsplash.com/photo-1544636331-ece79da9ebda?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="بورش 911">
+                    </div>
+                    <div class="car-details">
+                        <h3>بورش 911</h3>
+                        <div class="car-specs">
+                            <span><i class="fas fa-car"></i> رياضية</span>
+                            <span><i class="fas fa-gas-pump"></i> بنزين</span>
+                            <span><i class="fas fa-user"></i> مقعدان</span>
+                        </div>
+                        <div class="car-price">950 دينار <span>/يوم</span></div>
+                        <a href="#reservation" class="btn">احجز</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservation Section -->
+    <section id="reservation" class="reservation">
+        <div class="container">
+            <div class="section-title">
+                <h2>الحجز</h2>
+                <p>احجز مركبتك الفاخرة ببضع نقرات فقط</p>
+            </div>
+            <div class="form-container fade-in">
+                <form id="reservation-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="car-select">اختيار المركبة</label>
+                            <select id="car-select" required>
+                                <option value="">اختر مركبة</option>
+                                <option value="mercedes">مرسيدس الفئة C - 350 دينار/يوم</option>
+                                <option value="bmw">بي إم دبليو الفئة الخامسة - 420 دينار/يوم</option>
+                                <option value="audi">أودي Q7 - 550 دينار/يوم</option>
+                                <option value="porsche">بورش 911 - 950 دينار/يوم</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="rental-period">فترة التأجير</label>
+                            <select id="rental-period" required>
+                                <option value="">اختر فترة</option>
+                                <option value="1">يوم واحد</option>
+                                <option value="3">3 أيام</option>
+                                <option value="7">7 أيام</option>
+                                <option value="14">14 يوم</option>
+                                <option value="30">30 يوم</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="start-date">تاريخ البدء</label>
+                            <input type="date" id="start-date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="end-date">تاريخ الانتهاء</label>
+                            <input type="date" id="end-date" required>
+                        </div>
+                    </div>
+
+                    <h3 style="margin-bottom: 1.5rem; color: var(--primary);">معلوماتك الشخصية</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstname">الاسم الأول</label>
+                            <input type="text" id="firstname" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastname">الاسم الأخير</label>
+                            <input type="text" id="lastname" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">البريد الإلكتروني</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">رقم الهاتف</label>
+                            <input type="tel" id="phone" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address">العنوان</label>
+                        <input type="text" id="address" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="city">المدينة</label>
+                            <input type="text" id="city" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="zipcode">الرمز البريدي</label>
+                            <input type="text" id="zipcode" required>
+                        </div>
+                    </div>
+
+                    <h3 style="margin-bottom: 1.5rem; color: var(--primary);">بطاقة الهوية</h3>
+                    <div class="file-upload" id="id-upload">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>اسحب وأفلت بطاقة هويتك أو انقر للتصفح</p>
+                        <input type="file" id="id-file" accept=".jpg,.jpeg,.png,.pdf" style="display: none;" required>
+                    </div>
+
+                    <div class="form-group" style="text-align: center; margin-top: 2rem;">
+                        <button type="submit" class="btn">إتمام الحجز</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>من نحن</h2>
+                <p>اكتشف لماذا نحن الرائدون في تأجير السيارات الفاخرة في ليبيا</p>
+            </div>
+            <div class="about-content">
+                <div class="about-text fade-in">
+                    <h3>قصتنا</h3>
+                    <p>تأسست أوتولوكس ليبيا في عام 2010، من شغف بالسيارات والرغبة في تقديم تجربة تأجير متميزة. اليوم، نحن فخورون بتقديم أسطول من المركبات الفاخرة المختارة بعناية.</p>
+                    <p>التزامنا هو تزويدك بخدمة مخصصة وجودة، مع مركبات يتم صيانتها دائمًا وفقًا لأعلى المعايير وخدمة عملاء متاحة على مدار الساعة.</p>
+                    <ul class="about-features">
+                        <li><i class="fas fa-check-circle"></i> مركبات حديثة ومصانة</li>
+                        <li><i class="fas fa-check-circle"></i> مساعدة طرقية على مدار 24 ساعة</li>
+                        <li><i class="fas fa-check-circle"></i> خيارات تأمين شاملة</li>
+                        <li><i class="fas fa-check-circle"></i> خدمة عملاء مخصصة</li>
+                        <li><i class="fas fa-check-circle"></i> أسعار شفافة بالدينار الليبي</li>
+                    </ul>
+                </div>
+                <div class="about-image fade-in">
+                    <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="وكالتنا">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>ماذا يقول عملاؤنا</h2>
+                <p>اكتشف تجارب عملائنا الراضين</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card fade-in">
+                    <div class="testimonial-text">
+                        "خدمة استثنائية! كانت بي إم دبليو الفئة الخامسة مثالية لعطلة نهاية الأسبوع في طرابلس. كانت عملية الحجز بسيطة والموظفون محترفون جدًا."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="خالد أحمد">
+                        </div>
+                        <div class="author-info">
+                            <h4>خالد أحمد</h4>
+                            <p>طرابلس</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card fade-in">
+                    <div class="testimonial-text">
+                        "أوتولوكس ليبيا هي الخيار الوحيد لتأجير السيارات الفاخرة في بنغازي. استأجرت أودي Q7 لمدة أسبوع وكانت تجربة رائعة. أنصح بهم بشدة!"
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="فاطمة محمد">
+                        </div>
+                        <div class="author-info">
+                            <h4>فاطمة محمد</h4>
+                            <p>بنغازي</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card fade-in">
+                    <div class="testimonial-text">
+                        "لقد استخدمت خدماتهم عدة مرات لحفلات الزفاف والمناسبات الخاصة. المركبات دائمًا في حالة ممتازة والخدمة لا تشوبها شائبة. شكرًا أوتولوكس ليبيا!"
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <img src="https://randomuser.me/api/portraits/men/76.jpg" alt="عمر عبد الله">
+                        </div>
+                        <div class="author-info">
+                            <h4>عمر عبد الله</h4>
+                            <p>مصراتة</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>أوتولوكس ليبيا</h3>
+                <p>الرائدون في تأجير السيارات الفاخرة في ليبيا منذ عام 2010. نقدم مجموعة مختارة من المركبات عالية الجودة مع خدمة متميزة.</p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h3>اتصل بنا</h3>
+                <div class="footer-contact">
+                    <p><i class="fas fa-map-marker-alt"></i> شارع الاستقلال، طرابلس، ليبيا</p>
+                    <p><i class="fas fa-phone"></i> 0912345678</p>
+                    <p><i class="fas fa-envelope"></i> info@autolux.ly</p>
+                    <p><i class="fas fa-clock"></i> 24/7</p>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h3>روابط سريعة</h3>
+                <ul style="list-style: none;">
+                    <li style="margin-bottom: 10px;"><a href="#home" style="color: #ddd; text-decoration: none;">الرئيسية</a></li>
+                    <li style="margin-bottom: 10px;"><a href="#cars" style="color: #ddd; text-decoration: none;">مركباتنا</a></li>
+                    <li style="margin-bottom: 10px;"><a href="#reservation" style="color: #ddd; text-decoration: none;">الحجز</a></li>
+                    <li style="margin-bottom: 10px;"><a href="#about" style="color: #ddd; text-decoration: none;">من نحن</a></li>
+                    <li style="margin-bottom: 10px;"><a href="#contact" style="color: #ddd; text-decoration: none;">اتصل بنا</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2023 أوتولوكس ليبيا. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <script>
+        // File upload functionality
+        document.getElementById('id-upload').addEventListener('click', function() {
+            document.getElementById('id-file').click();
+        });
+
+        // Form submission
+        document.getElementById('reservation-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('شكرًا لك! تم استلام طلب حجزك. سنتواصل معك قريبًا لتأكيد التفاصيل.');
+            this.reset();
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.car-card, .testimonial-card, .about-text, .about-image').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
